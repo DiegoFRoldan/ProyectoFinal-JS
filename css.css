@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    font-family: 'Poppins', Arial, sans-serif; 
+    max-width: 600px;
+    margin: 40px auto; 
+    padding: 20px;
+    background-color: #e0e0e0; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+.Cajero-container {
+    border: 1px solid #ccc; 
+    padding: 30px; 
+    border-radius: 10px; 
+    background-color: #ffffff; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    text-align: center; 
+}
+
+h1 {
+    color: #2c3e50; 
+    margin-bottom: 25px; 
+    font-size: 2em; 
+    font-weight: 600; 
+}
+
+#Cajero-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    gap: 10px; 
+}
+
+button {
+    padding: 12px 25px; 
+    margin: 0; 
+    cursor: pointer;
+    background-color: #3498db; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 600; 
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+    min-width: 150px; 
+}
+
+button:hover {
+    background-color: #2980b9; 
+    transform: translateY(-2px); 
+}
+
+button:active {
+    background-color: #21618c;
+    transform: translateY(0); 
+}
+
+.receipt {
+    border: 1px dashed #999;
+    padding: 15px; 
+    margin-top: 30px; 
+    background-color: #f9f9f9; 
+    white-space: pre-wrap; 
+    text-align: left; 
+    border-radius: 5px; 
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 0.9em; 
+    color: #555; 
+    min-height: 80px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+/* Estilo para el mensaje de cuenta bloqueada */
+.Cajero-container p {
+    color: #e74c3c; 
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* Media Queries */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .Cajero-container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    button {
+        width: 100%; 
+        margin-bottom: 10px; 
+    }
+
+    #Cajero-actions {
+        flex-direction: column; 
+        gap: 0; 
+    }
+}
