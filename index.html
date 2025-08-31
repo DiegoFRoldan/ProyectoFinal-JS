@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cajero Automático</title>
+    <link rel="stylesheet" href="css.css" />
 
-    <title>Cajero Automatico</title>
 </head>
-<body>
 
+<body>
     <div class="Cajero-container">
-        <h1>Simulador de Cajero Automático</h1>
+        <h1>Cajero Automático</h1>
+
         <div id="Cajero-actions">
-            <button onclick="login()">Ingresar</button>
-       
-            <button onclick="registrarUsuario()">Registrarse</button>
+            <button onclick="showForm('register')">Registrarse</button>
+            <button onclick="showForm('login')">Iniciar Sesión</button>
         </div>
+
+        <div id="form-container">
+  
+            <div id="register-form" style="display:none;">
+                <h2>Registrarse</h2>
+                <label for="register-username">Nuevo Usuario:</label>
+                <input type="text" id="register-username" placeholder="Ingrese nuevo usuario" />
+                <div id="error-register-username" class="error-message"></div>
+
+                <label for="register-pin">Nuevo PIN:</label>
+                <input type="password" id="register-pin" maxlength="4" placeholder="PIN de 4 dígitos" />
+                <div id="error-register-pin" class="error-message"></div>
+
+                <label for="register-saldo">Saldo Inicial:</label>
+                <input type="number" id="register-saldo" step="0.01" min="0" placeholder="Saldo inicial" />
+                <div id="error-register-saldo" class="error-message"></div>
+
+                <button onclick="performRegister()">Confirmar Registro</button>
+                <button onclick="hideForms()">Cancelar</button>
+            </div>
+
+            
+            <div id="login-form" style="display:none;">
+                <h2>Iniciar Sesión</h2>
+                <label for="login-username">Usuario:</label>
+                <input type="text" id="login-username" placeholder="Ingrese usuario" />
+                <div id="error-login-username" class="error-message"></div>
+
+                <label for="login-pin">PIN:</label>
+                <input type="password" id="login-pin" maxlength="4" placeholder="PIN" />
+                <div id="error-login-pin" class="error-message"></div>
+
+                <button onclick="performLogin()">Ingresar</button>
+                <button onclick="hideForms()">Cancelar</button>
+            </div>
+
         
+            <div id="deposit-form" style="display:none;">
+                <h2>Depósito</h2>
+                <label for="deposit-amount">Monto a Depositar:</label>
+                <input type="number" id="deposit-amount" step="0.01" min="0" placeholder="Ingrese el monto" />
+                <div id="error-deposit-amount" class="error-message"></div>
+
+                <button onclick="performDeposit()">Depositar</button>
+                <button onclick="hideForms()">Cancelar</button>
+            </div>
+
+            <div id="withdraw-form" style="display:none;">
+                <h2>Retiro</h2>
+                <label for="withdraw-amount">Monto a Retirar:</label>
+                <input type="number" id="withdraw-amount" step="0.01" min="0" placeholder="Ingrese el monto" />
+                <div id="error-withdraw-amount" class="error-message"></div>
+
+                <button onclick="performWithdraw()">Retirar</button>
+                <button onclick="hideForms()">Cancelar</button>
+            </div>
+
+            <div id="menu" style="display:none; text-align:center;">
+                <h2>Bienvenido, <span id="user-name"></span></h2>
+                <p>Saldo actual: $<span id="user-balance"></span></p>
+                <button onclick="showForm('deposit')">Depositar</button>
+                <button onclick="showForm('withdraw')">Retirar</button>
+                <button onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+
         <div id="receipt" class="receipt"></div>
     </div>
 

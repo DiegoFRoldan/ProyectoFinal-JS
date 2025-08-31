@@ -1,109 +1,136 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
+
 body {
-    font-family: 'Poppins', Arial, sans-serif; 
-    max-width: 600px;
-    margin: 40px auto; 
-    padding: 20px;
-    background-color: #e0e0e0; 
-    color: #333; 
-    line-height: 1.6; 
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background-image: url('imagenes/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    z-index: 0;
 }
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: -1;
+}
+
 
 .Cajero-container {
-    border: 1px solid #ccc; 
-    padding: 30px; 
-    border-radius: 10px; 
-    background-color: #ffffff; 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
-    text-align: center; 
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px 35px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
 }
 
-h1 {
-    color: #2c3e50; 
-    margin-bottom: 25px; 
-    font-size: 2em; 
-    font-weight: 600; 
+
+.Cajero-container h1,
+.Cajero-container h2 {
+    color: #222;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-#Cajero-actions {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center; 
-    gap: 10px; 
-}
 
 button {
-    padding: 12px 25px; 
-    margin: 0; 
-    cursor: pointer;
-    background-color: #3498db; 
+    background-color: #007bff;
     color: white;
     border: none;
-    border-radius: 5px;
-    font-size: 1em;
-    font-weight: 600; 
-    transition: background-color 0.3s ease, transform 0.2s ease; 
-    min-width: 150px; 
+    padding: 12px 20px;
+    margin: 8px 10px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    min-width: 130px;
+    box-shadow: 0 3px 8px rgba(0, 123, 255, 0.6);
 }
 
 button:hover {
-    background-color: #2980b9; 
-    transform: translateY(-2px); 
+    background-color: #0056b3;
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.8);
 }
 
-button:active {
-    background-color: #21618c;
-    transform: translateY(0); 
-}
 
-.receipt {
-    border: 1px dashed #999;
-    padding: 15px; 
-    margin-top: 30px; 
-    background-color: #f9f9f9; 
-    white-space: pre-wrap; 
-    text-align: left; 
-    border-radius: 5px; 
-    font-family: 'Courier New', Courier, monospace; 
-    font-size: 0.9em; 
-    color: #555; 
-    min-height: 80px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-}
-
-/* Estilo para el mensaje de cuenta bloqueada */
-.Cajero-container p {
-    color: #e74c3c; 
-    font-weight: 600;
+#form-container {
     margin-top: 20px;
 }
 
-/* Media Queries */
+#form-container > div {
+    margin-bottom: 20px;
+}
+
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 1em;
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+.receipt {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1.8px solid #444;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    white-space: pre-line;
+    min-height: 100px;
+    font-size: 1.15em;
+    color: #222;
+}
+
+
+.error-message {
+    color: #d9534f;
+    font-weight: 600;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+
 @media (max-width: 480px) {
-    body {
-        padding: 15px;
-        margin: 20px auto;
-    }
-
     .Cajero-container {
-        padding: 20px;
-    }
-
-    h1 {
-        font-size: 1.8em;
+        margin: 20px 15px;
+        padding: 20px 25px;
     }
 
     button {
-        width: 100%; 
-        margin-bottom: 10px; 
-    }
-
-    #Cajero-actions {
-        flex-direction: column; 
-        gap: 0; 
+        min-width: 100%;
+        margin: 10px 0;
     }
 }
