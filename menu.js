@@ -11,7 +11,7 @@ function mostrarRecibo(mensaje) {
     document.getElementById('receipt').textContent = mensaje;
 }
 
-// Función para cargar usuarios desde localStorage (simulando un archivo JSON)
+// Función para cargar usuarios desde localStorage 
 function cargarUsuarios() {
     const usuariosGuardados = localStorage.getItem('usuariosRegistrados');
     if (usuariosGuardados) {
@@ -19,14 +19,14 @@ function cargarUsuarios() {
             return JSON.parse(usuariosGuardados);
         } catch (e) {
             console.error("Error al parsear usuarios desde localStorage:", e);
-            // Si hay un error, retornar usuarios predefinidos o un array vacío
+           
             return [
                 { usuario: "admin", pin: "1234", saldo: 5000 },
                 { usuario: "usuario1", pin: "4321", saldo: 2500 }
             ];
         }
     } else {
-        // Usuarios predefinidos si no hay nada en localStorage
+        
         return [
             { usuario: "admin", pin: "1234", saldo: 5000 },
             { usuario: "usuario1", pin: "4321", saldo: 2500 }
@@ -34,12 +34,12 @@ function cargarUsuarios() {
     }
 }
 
-// Función para guardar usuarios en localStorage (simulando un archivo JSON)
+
 function guardarUsuarios() {
     localStorage.setItem('usuariosRegistrados', JSON.stringify(usuariosRegistrados));
 }
 
-// Funciones para mostrar/ocultar formularios (sin cambios relevantes para JSON)
+// Funciones para mostrar/ocultar formularios 
 function showForm(formId) {
     document.getElementById('form-container').style.display = 'block';
     document.getElementById('login-form').style.display = 'none';
@@ -223,7 +223,7 @@ function cerrarSesion() {
         localStorage.removeItem('usuarioActual'); // Eliminar usuario actual
         document.getElementById('Cajero-actions').innerHTML = `<button onclick="showLoginInputs()">Ingresar</button>
         <button onclick="showRegisterInputs()">Registrarse</button>`;
-        hideForms(); // Asegurarse de que los formularios estén ocultos
+        hideForms();
     }
 }
 
