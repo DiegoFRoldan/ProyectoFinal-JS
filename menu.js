@@ -39,7 +39,7 @@ function guardarUsuarios() {
     localStorage.setItem('usuariosRegistrados', JSON.stringify(usuariosRegistrados));
 }
 
-// Funciones para mostrar/ocultar formularios 
+
 function showForm(formId) {
     document.getElementById('form-container').style.display = 'block';
     document.getElementById('login-form').style.display = 'none';
